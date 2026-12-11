@@ -1,0 +1,23 @@
+---
+import EditChannelApp from "@/components/admin/channel/EditChannelApp";
+import AdminPageFallback from "@/components/admin/AdminPageFallback.astro";
+import {NAV_ITEMS} from "@/shared/Constants";
+import AdminShell from "../../../../layouts/AdminShell.astro";
+
+const {feedContent, onboardingResult} = Astro.locals;
+if (!feedContent || !onboardingResult) {
+  throw new Error("Admin feed context was not initialized.");
+}
+---
+
+<AdminShell
+  activeNavItem={NAV_ITEMS.EDIT_CHANNEL}
+  documentTitle="Edit channel | microfeed.org"
+  {feedContent}
+  {onboardingResult}
+  pageTitle="Edit channel"
+>
+  <EditChannelApp client:only="react" {feedContent} {onboardingResult}>
+    <AdminPageFallback slot="fallback" kind="form" />
+  </EditChannelApp>
+</AdminShell>

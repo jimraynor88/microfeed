@@ -1,0 +1,22 @@
+---
+import EditItemApp from "@/components/admin/items/EditItemApp";
+import AdminPageFallback from "@/components/admin/AdminPageFallback.astro";
+import AdminShell from "../../../../layouts/AdminShell.astro";
+
+const {feedContent, onboardingResult} = Astro.locals;
+if (!feedContent || !onboardingResult) {
+  throw new Error("Admin feed context was not initialized.");
+}
+---
+
+<AdminShell
+  activeNavItem={null}
+  documentTitle="New item | microfeed.org"
+  {feedContent}
+  {onboardingResult}
+  pageTitle="Add new item"
+>
+  <EditItemApp client:only="react" {feedContent} {onboardingResult}>
+    <AdminPageFallback slot="fallback" kind="form" />
+  </EditItemApp>
+</AdminShell>

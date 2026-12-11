@@ -1,0 +1,514 @@
+@import 'tailwindcss' source(none);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@source '../';
+
+@plugin '@tailwindcss/forms';
+@plugin 'tailwind-gradient-mask-image';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --leading-*: initial;
+  --leading-3: 1rem;
+  --leading-4: 1.25rem;
+  --leading-5: 1.5rem;
+  --leading-6: 1.75rem;
+  --leading-7: 2rem;
+  --leading-8: 2.25rem;
+  --leading-9: 2.5rem;
+  --leading-10: 2.75rem;
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.5;
+  --leading-normal: 1.625;
+  --leading-relaxed: 2;
+  --leading-loose: 0.75rem;
+
+  --font-*: initial;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial,
+    Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol,
+    Noto Color Emoji;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-brand-light: #19b7fa;
+  --color-brand-dark: #2c2b3d;
+  --color-cloudflare-orange: #f38020;
+  --color-admin-canvas: var(--admin-canvas);
+
+  --color-muted-color: var(--muted-foreground);
+  --color-title-color: var(--foreground);
+  --color-body-color: var(--foreground);
+  --color-helper-color: var(--muted-foreground);
+  --color-bggray-color: var(--muted);
+  --color-bdgray-color: var(--border);
+  --color-bgsecondary-color: var(--secondary);
+  --color-fgsecondary-color: var(--secondary-foreground);
+  --color-white-overlap: var(--popover);
+  --color-warning-color: #a88c0b;
+  --color-dark-deep: var(--background);
+  --color-dark-light: var(--card);
+
+  --width-88: 22rem;
+  --width-avatar-xs: 1.2rem;
+  --width-avatar-sm: 1.8rem;
+  --width-avatar-md: 3rem;
+  --width-avatar-lg: 6rem;
+  --width-pod-img-sm: 3rem;
+  --width-pod-img-md: 4.8rem;
+  --width-pod-img-lg: 6rem;
+  --width-ad-image: 8rem;
+
+  --height-avatar-xs: 1.2rem;
+  --height-avatar-sm: 1.8rem;
+  --height-avatar-lg: 6rem;
+  --height-footer-share-bar: 3.15rem;
+  --height-pod-img-sm: 3rem;
+  --height-pod-img-md: 4.8rem;
+  --height-pod-img-lg: 6rem;
+
+  --max-height-112: 28rem;
+  --max-height-128: 32rem;
+
+  --min-height-16: 4rem;
+  --min-height-32: 8rem;
+  --min-height-64: 16rem;
+  --min-height-128: 32rem;
+
+  --min-width-24: 6rem;
+  --min-width-table: 48rem;
+
+  --container-xxs: 12rem;
+  --container-5\/6: 83.3%;
+  --container-4\/5: 80%;
+
+  --text-xxs: 0.525rem;
+  --text-xxs--line-height: 1rem;
+
+  --rotate-30: 30deg;
+
+  --z-index-45: 45;
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+body {
+  @apply bg-admin-canvas text-foreground;
+}
+
+a {
+  @apply text-foreground hover:text-brand-light font-medium;
+}
+
+.m-code {
+  @apply mt-2 block break-all rounded-[10px] bg-muted p-4 text-xs text-destructive select-all;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.m-page-summary {
+  @apply cursor-pointer font-semibold text-foreground hover:text-brand-light;
+}
+
+/*
+  Images / Audio
+ */
+.lh-upload-image-size {
+  @apply w-32 h-32 xl:w-64 xl:h-64;
+}
+
+.lh-upload-box {
+  @apply border-dashed text-center border-2 border-brand-light hover:cursor-pointer hover:opacity-50 rounded-md;
+}
+
+.lh-upload-fileinput {
+  @apply relative block;
+}
+
+.lh-upload-fileinput-image {
+  @apply inline-block w-auto max-w-full;
+}
+
+.lh-upload-wrapper {
+  @apply inline-flex max-w-full flex-col;
+}
+
+.lh-upload-wrapper.is-social-image {
+  @apply w-full max-w-80;
+}
+
+.lh-upload-wrapper.is-social-image .lh-upload-fileinput-image {
+  @apply w-full;
+}
+
+.lh-upload-fileinput:focus-visible {
+  @apply outline-none;
+}
+
+.lh-upload-fileinput:focus-visible .lh-upload-box {
+  @apply ring-2 ring-brand-light ring-offset-2;
+}
+
+.lh-upload-fileinput > input[type="file"] {
+  @apply absolute block h-px w-px overflow-hidden opacity-0 pointer-events-none;
+}
+
+.lh-upload-wrapper .lh-upload-fileinput.is-disabled {
+  @apply border-0 cursor-not-allowed;
+}
+
+.lh-upload-wrapper .lh-upload-fileinput.is-disabled .lh-upload-box {
+  @apply cursor-not-allowed opacity-60;
+}
+
+/*
+  Form / Input
+ */
+.m-input-label-small {
+  @apply text-helper-color font-normal text-sm mb-2;
+}
+
+/*
+  Simple icons
+ */
+.lh-icon-arrow-right:before {
+  content: "→";
+}
+
+.lh-icon-arrow-left:before {
+  content: "←";
+}
+
+/*
+  Make Quill styling happy
+ */
+.quill .ql-container {
+  height: auto;
+}
+
+.ql-container .ql-editor {
+  contain: paint;
+  height: auto;
+  min-height:200px;
+  max-height: 500px;
+  overflow: auto;
+  /* @apply min-h-screen; */
+}
+
+.admin-rich-editor .ql-container .ql-editor {
+  --mf-rich-block-gap: 1.2rem;
+
+  font-size: 120%;
+  line-height: 1.6;
+}
+
+.admin-rich-editor .ql-container .ql-editor > * {
+  margin-block: 0;
+}
+
+.admin-rich-editor .ql-container .ql-editor > * + * {
+  margin-top: var(--mf-rich-block-gap);
+}
+
+.ql-editor img,
+.ql-editor video,
+.ql-editor iframe.ql-video {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ql-editor .rich-editor-media-dragging {
+  cursor: grabbing;
+  opacity: 0.45;
+}
+
+.ql-editor .rich-editor-media-selected {
+  outline: 3px solid var(--color-brand-light);
+  outline-offset: 2px;
+}
+
+.ql-editor .rich-editor-media-drop-before {
+  box-shadow: 0 -3px 0 var(--color-brand-light);
+}
+
+.ql-editor .rich-editor-media-drop-after {
+  box-shadow: 0 3px 0 var(--color-brand-light);
+}
+
+.ql-toolbar {
+  @apply rounded-tl rounded-tr;
+}
+
+.ql-container {
+  @apply rounded-bl rounded-br;
+}
+/*
+  ---break---
+*/
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+/*
+  ---break---
+*/
+:root {
+  --admin-canvas: #f5f7fa;
+  --background: #ffffff;
+  --foreground: #2c2b3d;
+  --card: #ffffff;
+  --card-foreground: #2c2b3d;
+  --popover: #ffffff;
+  --popover-foreground: #2c2b3d;
+  --primary: #2c2b3d;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f6;
+  --secondary-foreground: #2c2b3d;
+  --muted: #f1f4f7;
+  --muted-foreground: #667085;
+  --accent: rgb(25 183 250 / 12%);
+  --accent-foreground: #2c2b3d;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #dde2ea;
+  --input: #cfd6e1;
+  --ring: #19b7fa;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --radius-card: 0.875rem;
+  --radius-shell: 1.25rem;
+  --sidebar: #f5f7fa;
+  --sidebar-foreground: #2c2b3d;
+  --sidebar-primary: #2c2b3d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef4f8;
+  --sidebar-accent-foreground: #2c2b3d;
+  --sidebar-border: #dde2ea;
+  --sidebar-ring: #19b7fa;
+}
+/*
+  ---break---
+*/
+.dark {
+  --admin-canvas: #171721;
+  --background: #20202d;
+  --foreground: #f5f7fa;
+  --card: #2c2b3d;
+  --card-foreground: #f5f7fa;
+  --popover: #2c2b3d;
+  --popover-foreground: #f5f7fa;
+  --primary: #19b7fa;
+  --primary-foreground: #20202d;
+  --secondary: #343445;
+  --secondary-foreground: #f5f7fa;
+  --muted: #343445;
+  --muted-foreground: #a7adba;
+  --accent: rgb(25 183 250 / 16%);
+  --accent-foreground: #f5f7fa;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 18%);
+  --ring: #19b7fa;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: #171721;
+  --sidebar-foreground: #f5f7fa;
+  --sidebar-primary: #19b7fa;
+  --sidebar-primary-foreground: #20202d;
+  --sidebar-accent: #343445;
+  --sidebar-accent-foreground: #f5f7fa;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-ring: #19b7fa;
+}
+
+@property --theme-preview-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0turn;
+}
+
+@keyframes theme-preview-border-flow {
+  to {
+    --theme-preview-angle: 1turn;
+  }
+}
+
+.theme-preview-button {
+  --theme-preview-angle: 0turn;
+  --theme-preview-surface: var(--background);
+
+  border-color: transparent;
+  background:
+    linear-gradient(
+      var(--theme-preview-surface),
+      var(--theme-preview-surface)
+    ) padding-box,
+    conic-gradient(
+      from var(--theme-preview-angle),
+      var(--border) 0deg 245deg,
+      rgb(25 183 250 / 65%) 280deg,
+      rgb(173 231 255 / 100%) 310deg,
+      var(--color-brand-light) 335deg,
+      var(--border) 360deg
+    ) border-box;
+  box-shadow: 0 0 0 1px rgb(25 183 250 / 8%);
+  animation: theme-preview-border-flow 3.6s linear infinite;
+}
+
+.theme-preview-button:hover {
+  --theme-preview-surface: var(--muted);
+}
+
+.theme-preview-button:disabled {
+  --theme-preview-angle: 0.86turn;
+
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .theme-preview-button {
+    animation: none !important;
+  }
+}
+
+.ql-snow,
+.ql-container.ql-snow {
+  border-color: var(--border);
+}
+
+.ql-toolbar.ql-snow,
+.ql-container.ql-snow {
+  background: var(--card);
+}
+
+.ql-editor.ql-blank::before {
+  color: var(--muted-foreground);
+}
+
+.ql-snow .ql-tooltip {
+  background: var(--popover);
+  border-color: var(--border);
+  color: var(--popover-foreground);
+}
+
+.ql-snow .ql-tooltip input[type="text"] {
+  background: var(--background);
+  border-color: var(--input);
+  color: var(--foreground);
+}
+
+.dark .ql-toolbar .ql-stroke {
+  stroke: var(--foreground);
+}
+
+.dark .ql-toolbar .ql-fill,
+.dark .ql-toolbar .ql-stroke.ql-fill {
+  fill: var(--foreground);
+}
+
+.dark .ql-toolbar .ql-picker,
+.dark .ql-editor {
+  color: var(--foreground);
+}
+
+.dark .ql-toolbar .ql-picker-options {
+  background: var(--popover);
+  border-color: var(--border);
+}
+
+.ql-snow.ql-toolbar button:hover,
+.ql-snow.ql-toolbar button:focus,
+.ql-snow.ql-toolbar button.ql-active,
+.ql-snow .ql-toolbar button:hover,
+.ql-snow .ql-toolbar button:focus,
+.ql-snow .ql-toolbar button.ql-active,
+.ql-snow a {
+  color: var(--ring);
+}

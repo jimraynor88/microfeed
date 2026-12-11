@@ -1,0 +1,24 @@
+---
+import SettingsApp from "@/components/admin/settings/SettingsApp";
+import AdminPageFallback from "@/components/admin/AdminPageFallback.astro";
+import {NAV_ITEMS} from "@/shared/Constants";
+import AdminShell from "../../../layouts/AdminShell.astro";
+
+const {feedContent, onboardingResult} = Astro.locals;
+if (!feedContent || !onboardingResult) {
+  throw new Error("Admin feed context was not initialized.");
+}
+---
+
+<AdminShell
+  activeNavItem={NAV_ITEMS.SETTINGS}
+  documentTitle="Settings | microfeed.org"
+  {feedContent}
+  {onboardingResult}
+  pageTitle="Settings"
+  settingsNavigation
+>
+  <SettingsApp client:only="react" {feedContent} {onboardingResult}>
+    <AdminPageFallback slot="fallback" kind="settings" />
+  </SettingsApp>
+</AdminShell>
