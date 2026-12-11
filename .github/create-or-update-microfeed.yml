@@ -1,0 +1,33 @@
+name: Create or update microfeed
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch or tag to deploy'
+        required: true
+        default: 'main'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.12' # Requerido por microfeed v1.0.10+
+
+      - name: Deploy with microfeed CLI
+        run: npx @microfeed/cli manage deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MICROFEED_WORKER_NAME: ${{ secrets.MICROFEED_WORKER_NAME }}
+          MICROFEED_ADMIN_EMAIL: ${{ secrets.MICROFEED_ADMIN_EMAIL }}
+          MICROFEED_ADMIN_PASSWORD: ${{ secrets.MICROFEED_ADMIN_PASSWORD }}
+          # Opcional: si usas un token en lugar de autorización por navegador
+          # CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
