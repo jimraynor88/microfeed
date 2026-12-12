@@ -8,7 +8,7 @@ on:
         required: true
         default: 'main'
       action:
-        description: 'Choose "create" for a new instance or "update" for an existing one'
+        description: 'Choose "create" or "update"'
         required: true
         default: 'create'
         type: choice
@@ -29,6 +29,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.12'
+
+      - name: Install system dependencies for Wrangler keyring
+        run: sudo apt-get update && sudo apt-get install -y libsecret-tools
 
       - name: Install microfeed CLI globally
         run: npm install --global @microfeed/cli
