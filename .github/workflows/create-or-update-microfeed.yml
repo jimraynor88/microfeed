@@ -7,6 +7,14 @@ on:
         description: 'Branch or tag to deploy'
         required: true
         default: 'main'
+      action:
+        description: 'Choose "create" for a new instance or "update" for an existing one'
+        required: true
+        default: 'create'
+        type: choice
+        options:
+          - create
+          - update
 
 jobs:
   deploy:
@@ -25,8 +33,12 @@ jobs:
       - name: Install microfeed CLI globally
         run: npm install --global @microfeed/cli
 
-      - name: Deploy with microfeed CLI
-        run: microfeed manage deploy
+      - name: Initialize and deploy microfeed
+        run: |
+          microfeed manage init \
+            --instance "${{ secrets.MICROFEED_WORKER_NAME }}" \
+            --project-name "${{ secrets.MICROFEED_WORKER_NAME }}" \
+            --account-id "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           MICROFEED_WORKER_NAME: ${{ secrets.MICROFEED_WORKER_NAME }}
