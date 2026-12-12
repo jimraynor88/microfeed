@@ -20,14 +20,15 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22.12' # Requerido por microfeed v1.0.10+
+          node-version: '22.12'
+
+      - name: Install microfeed CLI globally
+        run: npm install --global @microfeed/cli
 
       - name: Deploy with microfeed CLI
-        run: npx @microfeed/cli manage deploy
+        run: microfeed manage deploy
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           MICROFEED_WORKER_NAME: ${{ secrets.MICROFEED_WORKER_NAME }}
-          MICROFEED_ADMIN_EMAIL: ${{ secrets.MICROFEED_ADMIN_EMAIL }}
+          MICROFEED_ADMINISTRATOR_EMAIL: ${{ secrets.MICROFEED_ADMINISTRATOR_EMAIL }}
           MICROFEED_ADMIN_PASSWORD: ${{ secrets.MICROFEED_ADMIN_PASSWORD }}
-          # Opcional: si usas un token en lugar de autorización por navegador
-          # CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
